@@ -20,9 +20,57 @@ model Settings {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
+  id              Int              @id @default(autoincrement())
+  name            String
+  email           String           @unique
+  phone           String           
+  password        String
+  createdAt       DateTime         @default(now())
+  dob             String?
+  pin             Int?
+  otp             String?
+  isEmailVerified Boolean          @default(false)
+  profile         Profile?
+  resumeAnalyses  ResumeAnalysis[]
+}
+
+model Profile {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @unique
+  user       User     @relation(fields: [userId], references: [id])
+  industry   String
+  role       String
+  experience String
+  createdAt  DateTime @default(now())
+}
+
+model ResumeAnalysis {
+  id     Int  @id @default(autoincrement())
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  resumeName   String
+  role         String
+  analysisMode String // "profile" | "custom" | "jd"
+  resumeUrl    String
+
+  overallScore Int
+  matchedCount Int
+  matchedTotal Int
+  missingCount Int
+
+  analysisJson Json // full analysis object: matchedSkills, missingKeywords, coreStrengths, criticalGaps, improvements, suggestions, feedback
+
   createdAt DateTime @default(now())
-  dob       String
+
+  @@index([userId])
+}
+
+model ContactInfo {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  email     String
+  topic     String
+  message   String
+  createdAt DateTime @default(now())
 }
