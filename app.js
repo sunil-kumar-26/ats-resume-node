@@ -29,6 +29,12 @@ app.use("/api", userRouter);
 app.use("/api", uploadRouter);
 app.use("/api", historyRoutes);
 app.use("/api", landingRoutes);
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "ATS Resume Backend is running..",
+  });
+});
 
 app.use((req, res, next) => {
   next(new AppError("Route not found", 404));
