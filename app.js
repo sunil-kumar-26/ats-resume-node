@@ -15,7 +15,11 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://10.189.216.157:5173"],
+    origin: [
+      "http://localhost:5173",
+      "http://10.189.216.157:5173",
+      "https://ats-resume-analyser.netlify.app/",
+    ],
     credentials: true,
   }),
 );
