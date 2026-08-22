@@ -25,6 +25,8 @@ const adapter = new PrismaMariaDb({
 
   connectionLimit: 5,
 
+   connectTimeout: 15000,
+
   ssl: {
     ca: fs.readFileSync(caPath),
     rejectUnauthorized: true,
@@ -39,9 +41,9 @@ const prisma = new PrismaClient({
 async function testDatabaseConnection() {
   try {
     await prisma.$queryRaw`SELECT 1`;
-    console.log("✅ DATABASE CONNECTED SUCCESSFULLY");
+    console.log("✅ PRISMA DATABASE CONNECTED");
   } catch (error) {
-    console.error("❌ DATABASE CONNECTION FAILED:", error);
+    console.error("❌ PRISMA DATABASE FAILED:", error);
   }
 }
 
